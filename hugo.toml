@@ -169,7 +169,7 @@ theme = ["my-theme", "base"]
   # ES: Dirección del enlace "Código fuente" del final del pie de página, al
   # que el motor le agrega "(AGPL-3.0)". Si no la defines, el motor no
   # muestra el enlace.
-  source_url = ""
+source_url = "https://github.com/cesarepast/my-archive"
 
   # EN: Labels of the code row on entity pages and on place pages; set them
   # to the terms your institution uses. Without them the engine uses its
