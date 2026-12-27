@@ -58,7 +58,7 @@ defaultContentLanguage = "en"
 # mets` y `zasqua eac` recurren a él para el creador del archivo METS y la
 # institución responsable del registro EAC-CPF cuando no hay otro nombre que
 # usar, y `zasqua places` lo cita en cada registro de lugar.
-title = "Zasqua Archive"
+title = "Early Modern Research Archive"
 # EN: With this on, Hugo writes /robots.txt from the engine's template, which
 # lets every crawler in and gives the address of the sitemap. With it off,
 # Hugo writes no robots.txt.
@@ -74,7 +74,7 @@ enableRobotsTXT = true
 # un archivo de un tema que va antes en la cadena reemplaza al mismo archivo
 # de uno que va después. Deja "base" de último y pon tu tema de
 # personalización de primero.
-theme = ["base"]
+theme = ["my-theme", "base"]
 
 [params]
   # EN: Path to the site's logo image (not the site name; that is `title`).
@@ -93,7 +93,7 @@ theme = ["base"]
   # empty value, the engine leaves the link out.
   # ES: Dirección del enlace "Acerca" del encabezado. Si no la defines, o la
   # dejas vacía, el motor no muestra el enlace.
-  about_url = "https://example.org/about"
+  about_url = ""
   # EN: Address of the "Cataloging" link in the header. Without it, or with
   # an empty value, the engine leaves the link out.
   # ES: Dirección del enlace "Catalogación" del encabezado. Si no la defines,
@@ -137,7 +137,7 @@ theme = ["base"]
   # publisher.json con legal_name, el motor pone ese nombre y no lee este
   # ajuste. Sin ninguno de los dos, el motor usa la cadena de i18n
   # footer.copyright ("© {year}").
-  footer_copyright = "© {year} Your Institution"
+  footer_copyright = ""
   # EN: Mark at the left of the footer, as { src, alt, href }: the image
   # path, its alternative text and the address it links to (leave href out
   # for an image without a link). The engine draws it in white. Without this
@@ -169,7 +169,7 @@ theme = ["base"]
   # ES: Dirección del enlace "Código fuente" del final del pie de página, al
   # que el motor le agrega "(AGPL-3.0)". Si no la defines, el motor no
   # muestra el enlace.
-  source_url = "https://github.com/your-org/your-archive"
+  source_url = ""
 
   # EN: Labels of the code row on entity pages and on place pages; set them
   # to the terms your institution uses. Without them the engine uses its

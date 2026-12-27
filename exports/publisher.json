@@ -1,11 +1,11 @@
 {
-  "federation": "example",
-  "legal_name": "Fundación Archivo de Ejemplo",
-  "display_name": "Archivo de Ejemplo",
-  "tax_id": "NIT 000.000.000-0",
-  "location": "Bogotá, Colombia",
-  "website": "https://example.org",
-  "email": "contacto@example.org",
+  "federation": null,
+  "legal_name": null,
+  "display_name": null,
+  "tax_id": null,
+  "location": null,
+  "website": null,
+  "email": null,
   "logo_url": null,
   "description": {
     "es": null,

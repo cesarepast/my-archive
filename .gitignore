@@ -30,3 +30,16 @@ node_modules/
 
 # macOS
 .DS_Store
+
+# Local backups
+/exports-backup/
+/public-before-cleanup/
+/static-data-before-cleanup/
+/workspace-original-backup/
+*.bak
+*.before-rotation
+
+# Mirador generated files
+/mirador-app/dist/
+/mirador-app/public/manifests.json
+/static/workspace/

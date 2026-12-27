@@ -1,0 +1,27 @@
+{
+  "name": "mirador-app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/material": "^9.6.0",
+    "@mui/system": "^9.6.0",
+    "mirador": "^4.3.0",
+    "mirador-image-tools": "^1.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-i18next": "^15.7.4"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}

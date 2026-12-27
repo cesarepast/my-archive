@@ -83,7 +83,7 @@ places_map = false
 # ES: Visor IIIF con zoom profundo. Desactivado aquí — los datos de muestra no
 # traen manifiestos IIIF. Ponlo en "auto" para activar el visor en cada
 # registro donde iiif_manifest_url tenga valor.
-iiif = false
+iiif = true
 
 # EN: OCR full-text search. Off here — the sample data carries no OCR
 # transcripts. Set to "auto" to index the ocr_text field wherever it is

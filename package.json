@@ -4,8 +4,7 @@
   "description": "Starter instance for the Zasqua archival publishing engine. Fork this repository to publish your own archive.",
   "private": true,
   "scripts": {
-    "build": "zasqua build",
-    "dev": "zasqua dev",
+"build": "node scripts/generate-mirador.cjs && node scripts/build-mirador.cjs && zasqua build",    "dev": "zasqua dev",
     "validate": "zasqua validate"
   },
   "keywords": [
@@ -18,5 +17,9 @@
   "license": "AGPL-3.0-only",
   "dependencies": {
     "@ucsb-ampl/zasqua": "^1.6.0"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.5.6": true,
+    "hugo-extended@0.160.1": true
   }
 }

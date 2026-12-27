@@ -1,28 +1,14 @@
 [
   {
-    "id": 1,
-    "code": "ca-lac",
-    "name": "Library and Archives Canada",
-    "short_name": "LAC",
-    "country": "CA",
-    "city": "Ottawa",
+    "id": 3,
+    "code": "it-bmf",
+    "name": "Biblioteca Marucelliana",
+    "short_name": "Marucelliana",
+    "country": "IT",
+    "city": "Firenze",
     "descriptive_standard": "isadg",
-    "subtitle": "Department of Railways and Canals fonds",
-    "category": "Sample collection",
-    "image": "/img/collections/lac.svg",
-    "description_count": 5
-  },
-  {
-    "id": 2,
-    "code": "es-ags",
-    "name": "Archivo General de Simancas",
-    "short_name": "AGS",
-    "country": "ES",
-    "city": "Simancas",
-    "descriptive_standard": "isadg",
-    "subtitle": "Consejo Real de España e Indias",
-    "category": "Sample collection",
-    "image": "/img/collections/ags.svg",
-    "description_count": 4
+    "subtitle": "Manoscritti Redi – Cestoni",
+    "category": "Manuscripts",
+    "description_count": 2
   }
 ]
