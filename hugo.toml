@@ -38,7 +38,7 @@
 # con ella los enlaces absolutos, las direcciones canónicas y el mapa del
 # sitio, y `zasqua places` la usa en el @id de cada registro de lugar.
 # Cámbiala por la dirección de tu sitio.
-baseURL = "https://example.org/"
+baseURL = "https://archive.cesarepastorino.com/"
 # EN: The interface language is set in zasqua.manifest.toml ([ui] language),
 # NOT here. `zasqua build` derives Hugo's language from the manifest and
 # overrides these two values, so leave them as a sensible default.
