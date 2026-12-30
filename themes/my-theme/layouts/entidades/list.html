@@ -1,0 +1,200 @@
+{{/*
+  Zasqua entity explorer (/entidades/)
+
+  Renders the entity explorer page: a force-graph panel on top, a
+  selected-entity card, a filter column with viewport toggle + search
+  + facets, and a results column driven by Pagefind. All interactivity
+  lives in the accompanying JS files (infinite-bipartite-explorer.js
+  + entity-explorer.js + this page's inline IIFE).
+
+  Data attributes on the #entity-explorer host carry the render-time
+  vocabulary so the client controller never hardcodes a label:
+  data-entity-types (vocab.entityTypes, keyed by entity_type code),
+  data-role-labels (vocab.roles, the role display table),
+  data-role-group-labels (vocab.roleGroups, the accordion headers keyed
+  by the English group IDs entity-explorer.js uses), and data-role-groups
+  (vocab.roleGroupOrder, the ordered groups and their member roles). Each is
+  emitted via printf + safeHTMLAttr to preserve raw double quotes.
+
+  Vocab source: _partials/vocab.html, which applies the export's
+  vocabulary.json to themes/base/data/vocab/{lang}.yaml. The JSON
+  attributes are single-quoted and their labels can come from the export,
+  so each escapes the apostrophe as \u0027 after jsonify.
+
+  The sibling #graph-container host (read by
+  infinite-bipartite-explorer.js) carries its own data-role-labels and
+  data-entity-type-labels (both from vocab.yaml, keyed by code) plus a
+  data-i18n blob with the legend items, tooltip/expand strings, and
+  graph.* count strings (linkedDocs, docsMore, loadNextBatch, refocus,
+  overflowDocs) and the connectedTo {one,other} plural. The bipartite
+  graph reads every string blob-only, no Spanish fallback.
+
+  The single data-i18n blob is built by merging the shared chrome dict
+  (_partials/i18n-blob.html — clearFilters, viewAll, sortBy, pagination,
+  centuryLabel, etc.) with the entity-only keys this surface needs
+  (overload/landing copy, count/doc-count plurals, card chrome, facet
+  titles, error/no-results strings). entity-explorer.js reads every
+  string from this single-source blob with no Spanish fallback;
+  Spanish lives only in es.toml, mirrored in en.toml.
+
+  The entity-count-live span starts at a baseline string; JS overrides
+  this with the live Pagefind-indexed count once the index is ready.
+
+  The empty state shows the site's logo (site.Params.logo) when one is
+  set, and a run of example entities from site.Params.entity_examples,
+  rendered by _partials/example-links.html. Both belong to the site: the
+  engine names no logo file and no entity code, so a fork shows neither
+  until it sets them, and the sentence introducing the examples is left
+  out with them.
+
+  Version: v1.6.0
+*/}}
+{{ define "title" }}{{ .Title }} | {{ site.Title }}{{ end }}
+
+{{ define "head" }}
+  <script src="https://cdn.jsdelivr.net/npm/force-graph"></script>
+{{ end }}
+
+{{ define "main" }}
+{{/* Labels and role groups: bundled vocab with the export's vocabulary.json applied */}}
+{{ $vocab := partialCached "vocab.html" . site.Language.Lang }}
+{{ $entities := slice }}
+{{ with resources.Get "hugo-data/entities.json" }}
+  {{ $entities = . | transform.Unmarshal }}
+{{ end }}
+{{ $entityCount := len $entities }}
+{{ $i18n := partial "i18n-blob.html" . }}
+{{ $i18n = merge $i18n (dict
+  "calculatingTotal"    (i18n "entity.calculatingTotal")
+  "overloadCount"       (i18n "entity.overloadCount")
+  "landingCount"        (i18n "entity.landingCount")
+  "overloadHint"        (i18n "entity.overloadHint")
+  "landingHint"         (i18n "entity.landingHint")
+  "browsePromptWarning" (i18n "ui.browsePromptWarning")
+  "countLabel"          (dict "one" (i18n "entity.countLabel" 1) "other" (i18n "entity.countLabel" 2))
+  "resultDocCount"      (dict "one" (i18n "entity.resultDocCount" 1) "other" (i18n "entity.resultDocCount" 2))
+  "variantsLabel"       (i18n "entity.variantsLabel")
+  "cardEyebrow"         (i18n "entity.cardEyebrow")
+  "cardLink"            (i18n "entity.cardLink")
+  "deselect"            (i18n "entity.deselect")
+  "selectPrompt"        (i18n "entity.selectPrompt")
+  "searchPlaceholder"   (i18n "entity.searchPlaceholder")
+  "searchAria"          (i18n "entity.searchAria")
+  "errorTitle"          (i18n "entity.errorTitle")
+  "errorHint"           (i18n "entity.errorHint")
+  "focalRoleTitle"      (i18n "entity.focalRoleTitle")
+  "facetEntityType"     (i18n "entity.facetEntityType")
+  "facetPrimaryFunction" (i18n "entity.facetPrimaryFunction")
+  "filterToggle"        (i18n "entity.filterToggle")
+  "entityNoResults"     (i18n "entity.noResults")
+  "entityNoResultsSuggestion" (i18n "entity.noResultsSuggestion")
+  "exploreAll"          (i18n "entity.exploreAll")
+) }}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <div class="container">
+    <a href="/">{{ i18n "breadcrumb.home" }}</a>
+    <span class="breadcrumb-separator">&rsaquo;</span>
+    <span>{{ i18n "entity.explorerTitle" }}</span>
+  </div>
+</nav>
+
+<div class="explorer-page">
+
+  <header class="explorer-page-header">
+    <h1 class="explorer-page-title">{{ i18n "entity.explorerTitle" }}</h1>
+    <p class="explorer-page-intro">{{ replace (i18n "entity.explorerIntro" (dict "Site" site.Title)) "{count}" (printf `<strong id="entity-count-live">%s</strong>` (lang.FormatNumber 0 $entityCount)) | safeHTML }}</p>
+  </header>
+
+  <div class="explorer-grid">
+
+    <section class="explorer-graph-panel entity-graph-frame">
+      <div id="graph-container" style="width:100%;height:100%"
+           {{ printf `data-role-labels='%s'` (replace (jsonify $vocab.roles) "'" `\u0027`) | safeHTMLAttr }}
+           {{ printf `data-entity-type-labels='%s'` (replace (jsonify $vocab.entityTypes) "'" `\u0027`) | safeHTMLAttr }}
+           {{ printf `data-i18n='%s'` (jsonify (dict
+             "connectedTo"          (dict "one" (i18n "graph.connectedTo" 1) "other" (i18n "graph.connectedTo" 2))
+             "expand"               (i18n "graph.expand")
+             "loading"              (i18n "graph.loading")
+             "viewportFilterLabel"  (i18n "entity.viewportFilterLabel")
+             "viewportFilterActive" (i18n "entity.viewportFilterActive")
+             "exploreAll"           (i18n "entity.exploreAll")
+             "linkedDocs"           (i18n "graph.linkedDocs")
+             "docsMore"             (i18n "graph.docsMore")
+             "loadNextBatch"        (i18n "graph.loadNextBatch")
+             "refocus"              (i18n "graph.refocus")
+             "overflowDocs"         (i18n "graph.overflowDocs")
+             "legendPerson"         (i18n "entity.legend.person")
+             "legendCorporateFamily" (i18n "entity.legend.corporateFamily")
+             "legendDocExpandable"  (i18n "entity.legend.docExpandable")
+             "legendDocPlain"       (i18n "entity.legend.docPlain")
+             "dateConnector"        (i18n "ui.dateConnector")
+           ) | replaceRE "'" `\u0027`) | safeHTMLAttr }}></div>
+      <div id="graph-legend" class="graph-legend"></div>
+      <div id="graph-tooltip" class="graph-tooltip" style="display:none"></div>
+
+      <div id="graph-empty-state" class="graph-empty-state">
+        <div class="graph-empty-state-inner">
+          {{ with site.Params.logo }}<img src="{{ . }}" alt="" class="graph-empty-state-logo">{{ end }}
+          <p class="graph-empty-state-text">{{ i18n "entity.emptyState.prose1" }}</p>
+          {{ $examples := partial "example-links.html" (dict
+               "items" site.Params.entity_examples
+               "attr"  "data-entity"
+               "conj"  (i18n "entity.emptyState.examplesConj")
+               "conjBeforeO" (i18n "entity.emptyState.examplesConjBeforeO")) }}
+          <p class="graph-empty-state-text">
+            {{ i18n "entity.emptyState.prose2" }}
+            {{ with $examples }}{{ i18n "entity.emptyState.examplesIntro" }} {{ . }}{{ end }}
+          </p>
+        </div>
+      </div>
+
+    </section>
+
+    <aside class="explorer-selected-col">
+      <div id="focal-entity-card" class="selected-entity-card">
+        <div class="selected-entity-stub">{{ i18n "entity.selectPrompt" }}</div>
+      </div>
+    </aside>
+
+    <aside class="explorer-filters-col">
+      <button type="button"
+              id="viewport-filter-toggle"
+              class="viewport-filter-btn"
+              aria-pressed="false"
+              {{ printf `data-i18n='%s'` (jsonify (dict
+                "viewportFilterLabel"  (i18n "entity.viewportFilterLabel")
+                "viewportFilterActive" (i18n "entity.viewportFilterActive")
+              ) | replaceRE "'" `\u0027`) | safeHTMLAttr }}>
+        <svg class="viewport-filter-icon" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M5 2.5 L5 13.5 M2.5 5 L5 2.5 L7.5 5 M11 13.5 L11 2.5 M8.5 11 L11 13.5 L13.5 11"
+                stroke="currentColor" stroke-width="1.6" fill="none"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="viewport-filter-label">{{ i18n "entity.viewportFilterLabel" }}</span>
+      </button>
+
+      <div id="entity-search-input" class="explorer-filter-search"></div>
+
+      <div id="sidebar-facets"></div>
+    </aside>
+
+    <div class="explorer-results-col">
+      <div id="entity-explorer"
+           {{ printf `data-entity-types='%s'` (replace (jsonify $vocab.entityTypes) "'" `\u0027`) | safeHTMLAttr }}
+           {{ printf `data-role-labels='%s'` (replace (jsonify $vocab.roles) "'" `\u0027`) | safeHTMLAttr }}
+           {{ printf `data-role-group-labels='%s'` (replace (jsonify $vocab.roleGroups) "'" `\u0027`) | safeHTMLAttr }}
+           {{ printf `data-role-groups='%s'` (replace (jsonify $vocab.roleGroupOrder) "'" `\u0027`) | safeHTMLAttr }}
+           {{ printf `data-i18n='%s'` (jsonify $i18n | replaceRE "'" `\u0027`) | safeHTMLAttr }}></div>
+    </div>
+
+  </div>
+
+</div>
+{{ end }}
+
+{{ define "scripts" }}
+  <script src="/js/infinite-bipartite-explorer.js"></script>
+  <script src="/js/entity-explorer.js"></script>
+  <script src="/js/entidades-wiring.js"></script>
+{{ end }}
+{{/* Version: v1.6.0 */}}
