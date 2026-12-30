@@ -22,3 +22,89 @@
     font-size: clamp(1.5rem, 3.5vw, 3.5rem);
     line-height: 1.15;
 }
+
+/* Mobile layout */
+
+@media (max-width: 768px) {
+
+    /* Navigation header */
+
+    .site-header .site-logo {
+        min-width: 0;
+        max-width: 100%;
+        white-space: normal;
+    }
+
+    .site-header .site-logo-text {
+        font-size: 1.15rem;
+        line-height: 1.25;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    /* Homepage painting */
+
+    .hero {
+        display: block;
+        aspect-ratio: auto;
+        height: auto;
+        min-height: 0;
+        padding: 0;
+        background: #fff;
+    }
+
+    .hero::before {
+        content: "";
+        display: block;
+        width: 100%;
+        aspect-ratio: 1500 / 306;
+        background-image: url("/img/archive-home.jpg");
+        background-size: contain;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    /* Homepage title and search */
+
+    .hero-content {
+        width: auto;
+        max-width: 100%;
+        margin: 0;
+        padding: 1.5rem 1rem;
+        box-sizing: border-box;
+    }
+
+    .hero h1 {
+        margin: 0 0 1.25rem;
+        color: #C0061C;
+        text-shadow: none;
+    }
+
+    .hero h1 .site-name {
+        font-size: clamp(1.6rem, 6vw, 2.5rem);
+        line-height: 1.2;
+        text-shadow: none;
+        padding: 0;
+    }
+
+    .hero .search-form {
+        width: 100%;
+        max-width: 320px;
+        border: 1px solid #ddd;
+        box-shadow: none;
+    }
+
+    .hero .search-input {
+        min-width: 0;
+    }
+
+    /* Collections section */
+
+    .repo-section {
+        padding-top: 1.5rem;
+    }
+
+    .repo-section .section-title {
+        font-size: 1.75rem;
+    }
+}
