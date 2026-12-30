@@ -25,7 +25,7 @@
 
 /* Mobile layout */
 
-@media (max-width: 768px) {
+@media (min-width: 0px) {
 
     /* Navigation header */
 
@@ -107,4 +107,34 @@
     .repo-section .section-title {
         font-size: 1.75rem;
     }
+}
+/* Remove the duplicate homepage title */
+
+.hero h1 {
+    display: none;
+}
+
+/* Crimson archive name in the navigation header */
+
+.site-header .site-logo-text,
+.site-header .site-logo-text strong {
+    color: #C0061C;
+}
+
+/* Adjust spacing around the homepage search field */
+
+.hero-content {
+    padding: 1.5rem 1rem;
+}
+/* Centre repository cards */
+
+.repo-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.repo-grid .repo-item {
+    width: 100%;
+    max-width: 400px;
 }
