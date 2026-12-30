@@ -88,7 +88,7 @@ theme = ["my-theme", "base"]
   # búsqueda y en la pantalla inicial del explorador de entidades. Si la
   # quitas, el encabezado lleva solo el nombre del sitio y en los demás
   # lugares no se muestra ninguna imagen.
-  logo = "/img/logo.svg"
+  logo = ""
   # EN: Address of the "About" link in the header. Without it, or with an
   # empty value, the engine leaves the link out.
   # ES: Dirección del enlace "Acerca" del encabezado. Si no la defines, o la

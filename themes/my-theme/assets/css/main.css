@@ -2,11 +2,23 @@
 
 @import "base.css";
 
-/* Homepage background photograph */
+/* Homepage background painting */
 
 .hero {
     background-image: url("/img/archive-home.jpg");
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
+    min-height: 0;
+    aspect-ratio: 1500 / 306;
+    padding: 0;
+}
+
+/* Homepage title colour */
+
+.hero h1 {
+    color: #C0061C;
+    text-shadow: none;
+    font-size: clamp(1.5rem, 3.5vw, 3.5rem);
+    line-height: 1.15;
 }
